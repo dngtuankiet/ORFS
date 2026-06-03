@@ -47,6 +47,9 @@
 # DESIGN_CONFIG=./designs/sky130hd/riscv32i/config.mk
 
 # DESIGN_CONFIG=./designs/sky130hs/aes/config.mk
+# DESIGN_CONFIG=./designs/sky130hs/aes-flat-template/config.mk
+# DESIGN_CONFIG=./designs/sky130hs/sc_ntt/config.mk
+# DESIGN_CONFIG=./designs/sky130hs/sc_ntt-hier-template/config.mk
 # DESIGN_CONFIG=./designs/sky130hs/gcd/config.mk
 # DESIGN_CONFIG=./designs/sky130hs/ibex/config.mk
 # DESIGN_CONFIG=./designs/sky130hs/jpeg/config.mk
