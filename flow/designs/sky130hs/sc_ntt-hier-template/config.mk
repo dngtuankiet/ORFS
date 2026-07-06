@@ -8,7 +8,7 @@ export SDC_FILE      = $(DESIGN_HOME)/$(PLATFORM)/$(DESIGN_NICKNAME)/constraint.
 
 # Synthesis
 export SYNTH_HIERARCHICAL = 1
-export SWAP_ARITH_OPERATORS = 1
+export SWAP_ARITH_OPERATORS = 
 
 # Hardened sub-blocks (floorplanned as macros at top level).
 #
@@ -32,6 +32,10 @@ export BLOCKS = \
   SCScheduledTapCommutator_3 \
   SCScheduledTapCommutator_4
 
+# Force parent synthesis to use the hardened macro abstracts for these modules.
+# This keeps child-internal helper RTL such as ModMul out of top-level ABC.
+export SYNTH_BLACKBOXES = $(BLOCKS)
+
 # Floorplan
 export CORE_UTILIZATION  = 20
 export CORE_ASPECT_RATIO = 1
@@ -42,10 +46,10 @@ export CORE_MARGIN       = 10
 # is a key design constraint for this macro-heavy parent.
 export MACRO_PLACE_HALO = 40 40
 
-# Enable this after build_macros when macro_placement.tcl has been populated
-# with measured LEF dimensions. ORFS applies these anchors first and lets
-# rtl_macro_placer place any macros that are not listed in the script.
-# export MACRO_PLACEMENT_TCL = $(DESIGN_HOME)/$(PLATFORM)/$(DESIGN_NICKNAME)/macro_placement.tcl
+# Anchor the serial pipeline macros in a folded row order so neighboring stages
+# stay physically close. The smaller tail commutators remain standard-cell
+# logic in the parent.
+export MACRO_PLACEMENT_TCL = $(DESIGN_HOME)/$(PLATFORM)/$(DESIGN_NICKNAME)/macro_placement.tcl
 
 # Distribute signal pins evenly across all four edges.
 export IO_CONSTRAINTS = $(DESIGN_HOME)/$(PLATFORM)/$(DESIGN_NICKNAME)/io.tcl

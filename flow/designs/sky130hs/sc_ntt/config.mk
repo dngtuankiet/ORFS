@@ -14,6 +14,8 @@ export SDC_FILE      = $(DESIGN_HOME)/$(PLATFORM)/$(DESIGN_NICKNAME)/constraint.
 # Keep the implementation netlist flat. Use report_hierarchy.py for a separate
 # hierarchical resource estimate without changing the physical design flow.
 export SYNTH_HIERARCHICAL = 0
+export SWAP_ARITH_OPERATORS = 
+export SYNTH_WRAPPED_OPERATORS = 1
 
 # Default depth used by the companion hierarchical resource report.
 export HIERARCHY_REPORT_DEPTH ?= 2
@@ -21,7 +23,7 @@ export HIERARCHY_REPORT_DEPTH ?= 2
 # ==============================================================================
 # Floorplan and I/O placement
 # ==============================================================================
-export CORE_UTILIZATION = 30
+export CORE_UTILIZATION = 25
 export CORE_ASPECT_RATIO = 1
 export CORE_MARGIN       = 10
 
@@ -34,14 +36,14 @@ export PLACE_PINS_ARGS = -min_distance 4 -min_distance_in_tracks
 # ==============================================================================
 # Global and detailed placement
 # ==============================================================================
-export PLACE_DENSITY = 0.40
+export PLACE_DENSITY = 0.35
 
 # ==============================================================================
 # Clock tree synthesis
 # ==============================================================================
-export CTS_CLUSTER_SIZE     = 30
-export CTS_CLUSTER_DIAMETER = 100
-export CTS_BUF_DISTANCE     = 600
+export CTS_CLUSTER_SIZE     = 16
+export CTS_CLUSTER_DIAMETER = 50
+export CTS_BUF_DISTANCE     = 300
 
 # ==============================================================================
 # Timing repair and routing
@@ -49,8 +51,8 @@ export CTS_BUF_DISTANCE     = 600
 # Keep the synthesis buffer tree and let ORFS repair high-fanout control nets
 # during floorplan. Limit timing-repair effort so this large block converges
 # without spending excessive time on low-priority endpoints.
-export SETUP_SLACK_MARGIN = 0.2
-export TNS_END_PERCENT    = 5
+export SETUP_SLACK_MARGIN = 0.5
+export TNS_END_PERCENT    = 100
 
 # Reserve met4 and met5 for the power grid. The PDN still uses met1 follow-pin
 # rails and met1-to-met4 vias, so retain routing margin on the signal layers.
